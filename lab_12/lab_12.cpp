@@ -1,4 +1,5 @@
 ﻿#include <iostream>
+#include <string>
 #include <Windows.h>
 
 using namespace std;
@@ -23,7 +24,7 @@ public:
 	void clear() {
 		delete[] arr;
 		arr = NULL;
-		size = 0;
+		capacity = size = 0;
 	}
 
 	void add(const int data) {
@@ -58,7 +59,7 @@ public:
 		return out << "]";
 	}
 
-	void print() { _print(0); }
+	void print() { if (!size) cout << "[порожня купа]"; else _print(0); }
 
 private:
 
@@ -117,7 +118,7 @@ private:
 	void resize_up(const double factor = 2.0) {
 		if (factor <= 1) return;
 		capacity *= factor;
-		int* new_arr = new int[capacity];
+		int* new_arr = new int[++capacity];
 		for (size_t i = 0; i < size; i++) new_arr[i] = arr[i];
 		delete[] arr;
 		arr = new_arr;
@@ -125,16 +126,24 @@ private:
 
 
 	void _print(const int index, const size_t level = 0) {
-		if (index >= size) { /*cout << "null\n";*/ return; }
+		if (index >= size) { cout << ""; return; }
 
-		cout << arr[index] << "\n";
 		for (size_t i = 0; i < level; i++) cout << "    ";
+		cout << arr[index] << "\n";
 
 		_print(get_lchild_index(index), level + 1);
-		_print(get_rchild_index(index), level + 1);;
+		_print(get_rchild_index(index), level + 1);
 	}
 
 };
+
+template <typename T>
+T Input(string message = "Введіть значення") {
+	T value;
+	cout << message << ": "; cin >> value;
+	return value;
+}
+
 
 int main()
 {
@@ -158,24 +167,58 @@ int main()
 
 	int arr[10] = { 7, 12, 4, 3, 15, 10, 2, 1, 0, 8 };
 
-	BinaryHeap minHeap2(arr, 10);
+	BinaryHeap heap (arr, 10);
 
-	cout << minHeap2 << "\n";
+	int answ;
+	string result;
+	do {
+		system("cls");
+		cout << heap << "\n\n";
+		heap.print();
 
-	//minHeap2.heapify();
+		cout << "\n";
 
-	minHeap2.print();
+		if (result != "") { cout << "###  Результат: " << result; result = ""; }
 
-	/*
-	cout << "Pop element = " << minHeap2.remove() << "\n\n";
-	
-	cout << minHeap2 << "\n\n\n";
+		cout << "\n";
+		cout << "\n**********************";
+		cout << "\n#1 -> Додати";
+		cout << "\n#2 -> Видалити елемент";
+		cout << "\n#3 -> Видалити мінімум";
+		cout << "\n#4 -> Ввести з масиву";
+		cout << "\n----------------------";
+		cout << "\n#5 -> Очистити";
+		cout << "\n**********************";
+		cout << "\n\n#0 -> Вихід";
 
-	try {
-		while (true) cout << "Pop element = " << minHeap2.remove() << "\n\n";
-	}
-	catch (exception ex) { cout << "Error! " << ex.what() << "\n"; }
+		cout << "\n\nВибір: "; cin >> answ;
 
-	cout << "\n\n" << minHeap2;
-	*/
+		cout << "\n";
+		switch (answ) {
+		case 1:	//		Додати
+			heap.add(Input<int>("Введіть елемент"));
+			break;
+		/*case 2:	//		Видалити елемент
+			try { heap.remove(Input<int>("Введіть елемент")); }
+			catch (exception ex) { result = "ERROR!  " + string(ex.what()); }
+			break;*/
+		case 3:	//		Видалити мінімум
+			try { result = to_string(heap.remove()); }
+			catch (exception ex) { result = ex.what(); }
+			break;
+		case 4:{
+			int size;
+			do { size = Input<int>("Введіть розмір масиву"); } while (size <= 0);
+			int* arr = new int[size];
+			cout << "\n";
+			for (int i = 0; i < size; i++) { cout << "Введіть елемент [" << i << "]: "; cin >> arr[i]; }
+			heap.input_from_arr(arr, size);
+			delete[] arr;
+			break;
+		}
+		case 5:	//		Очистити
+			heap.clear();
+			break;
+		}
+	} while (answ != 0);
 }
