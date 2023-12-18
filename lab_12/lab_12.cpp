@@ -26,7 +26,6 @@ int main()
 	string result;
 	do {
 		system("cls");
-		//cout << heap << "\n\n";
 		heap.print();
 
 		cout << "\n";
