@@ -27,7 +27,12 @@ public:
 	void print() const;
 
 private:
-
+	/*size_t calc_levels() const {
+		size_t i = 0;
+		size_t count = 0;
+		while (i < this->size) { i += pow(2, count); count++; }
+		return count;
+	}*/
 	int get_parent_index(const int this_index) const { return (this_index / 2) - ((this_index % 2) ? 0 : 1); }
 	int get_lchild_index(const int index) const { return index * 2 + 1; }
 	int get_rchild_index(const int index) const { return index * 2 + 2; }

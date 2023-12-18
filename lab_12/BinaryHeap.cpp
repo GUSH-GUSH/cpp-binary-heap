@@ -1,6 +1,5 @@
 #include "BinaryHeap.h"
 
-
 //public
 
 BinaryHeap::BinaryHeap() { size = 0; capacity = 10; arr = new int[capacity]; }
@@ -58,6 +57,8 @@ void BinaryHeap::print () const {
 
 //private
 
+
+
 int BinaryHeap::get_index(const int data) const {
 	for (size_t i = 0; i < size; i++) if (arr[i] == data) return i;
 	return -1;
@@ -106,11 +107,12 @@ void BinaryHeap::heapify() {
 
 void BinaryHeap::_print(const int index, const size_t level) const {
 	if (index >= size) { cout << ""; return; }
-	for (size_t i = 0; i < level; i++) cout << "    ";
+	for (size_t i = 0; i < level; i++) cout << "|   ";
 	cout << arr[index] << "\n";
-	_print(get_lchild_index(index), level + 1);
 	_print(get_rchild_index(index), level + 1);
+	_print(get_lchild_index(index), level + 1);
 }
+
 
 void BinaryHeap::resize_up(const double factor) {
 	if (factor <= 1) return;
@@ -120,3 +122,37 @@ void BinaryHeap::resize_up(const double factor) {
 	delete[] arr;
 	arr = new_arr;
 }
+
+/*
+void BinaryHeap::_print(const int index, const size_t level) const {
+	int p_index = get_parent_index(index);
+	int max_index = p_index== -1? 0 : size - (size - pow(2, level));
+	bool is_draw = p_index != -1 && p_index <= max_index;
+	if (is_draw) {
+		for (size_t i = 0; i < level; i++) cout << "|   ";
+	}
+	if (index >= size) {
+		cout << "\n"; return;
+	}
+	//if (!is_draw) for (size_t i = 0; i < level; i++) cout << "|   ";
+	cout << arr[index] << "\n";
+	_print(get_rchild_index(index), level + 1);
+	_print(get_lchild_index(index), level + 1);
+}
+*/
+/*
+void BinaryHeap::_print(const int index, const size_t level) const {
+	size_t max_full_level = calc_levels();
+	bool is_draw = level < max_full_level;
+	if (is_draw) {
+		for (size_t i = 0; i < level; i++) cout << "|   ";
+	}
+	if (index >= size) {
+		if(is_draw) cout << "\n"; return;
+	}
+	//if (!is_draw) for (size_t i = 0; i < level; i++) cout << "|   ";
+	cout << arr[index] << "\n";
+	_print(get_rchild_index(index), level + 1);
+	_print(get_lchild_index(index), level + 1);
+}
+*/
