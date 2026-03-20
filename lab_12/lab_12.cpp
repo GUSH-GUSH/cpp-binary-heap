@@ -18,7 +18,7 @@ int main()
 	SetConsoleOutputCP(1251);
 
 	//Start data
-	int arr[10] = { 7, 12, 4, 3, 15, 10, 2, 1, 0, 8 };
+	int arr[10] = { 7, 2, 9, 0, 5, 6, 8, 1, 3, 4 };
 
 	BinaryHeap heap (arr, 10);
 
